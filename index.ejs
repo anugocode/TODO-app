@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav>
+    <h1>📝 Todo App</h1>
+
+    <a href="/todos/new">+ Add Todo</a>
+</nav>
+
+<div class="container">
+
+    <h2>All Todos</h2>
+
+    <% if(todos.length===0){ %>
+
+        <div class="empty">
+            <h3>No Todos Found</h3>
+            <p>Create your first Todo.</p>
+        </div>
+
+    <% } %>
+
+    <% todos.forEach(todo=>{ %>
+
+        <div class="card">
+
+            <h3><%= todo.title %></h3>
+
+            <p><%= todo.description %></p>
+
+            <p>
+                <strong>Priority:</strong>
+                <%= todo.priority %>
+            </p>
+            <p>
+    <strong>Status:</strong>
+
+    <span class="<%= todo.status === 'Completed' ? 'completed' : 'pending' %>">
+        <%= todo.status %>
+    </span>
+
+</p>
+
+            <p>
+                <strong>Due Date:</strong>
+
+                <%= new Date(todo.dueDate).toLocaleDateString() %>
+            </p>
+
+           <div class="buttons">
+
+    <a href="/todos/<%= todo._id %>">View</a>
+
+    <a href="/todos/<%= todo._id %>/edit">Edit</a>
+
+    <form action="/todos/<%= todo._id %>?_method=PATCH" method="POST">
+        <% if(todo.status === "Pending"){ %>
+            <button type="submit">✓ Mark Complete</button>
+        <% } else { %>
+            <button type="submit">↩ Mark Pending</button>
+        <% } %>
+    </form>
+
+    <form action="/todos/<%= todo._id %>?_method=DELETE" method="POST">
+        <button type="submit">Delete</button>
+    </form>
+
+</div>
+
+    <% }) %>
+
+</div>
+
+</body>
+</html>

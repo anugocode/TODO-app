@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo Details</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav>
+    <h1>📝 Todo App</h1>
+
+    <a href="/todos">Home</a>
+</nav>
+
+<div class="container">
+
+    <div class="card">
+
+        <h2><%= todo.title %></h2>
+
+        <p>
+            <strong>Description:</strong><br>
+            <%= todo.description %>
+        </p>
+
+        <p>
+            <strong>Priority:</strong>
+            <%= todo.priority %>
+        </p>
+
+        <p>
+            <strong>Status:</strong>
+            <%= todo.status %>
+        </p>
+
+        <p>
+            <strong>Due Date:</strong>
+            <%= new Date(todo.dueDate).toLocaleDateString() %>
+        </p>
+
+        <p>
+            <strong>Created At:</strong>
+            <%= new Date(todo.createdAt).toLocaleString() %>
+        </p>
+
+        <div class="buttons">
+
+            <a href="/todos/<%= todo._id %>/edit">
+                Edit
+            </a>
+
+            <form action="/todos/<%= todo._id %>?_method=DELETE" method="POST">
+
+                <button type="submit">
+                    Delete
+                </button>
+
+            </form>
+
+            <a href="/todos">
+                Back
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

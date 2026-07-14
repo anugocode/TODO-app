@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Todo</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav>
+    <h1>📝 Todo App</h1>
+
+    <a href="/todos">Home</a>
+</nav>
+
+<div class="container">
+
+    <h2>Add New Todo</h2>
+
+    <form action="/todos" method="POST">
+
+        <label>Title</label>
+
+        <input
+            type="text"
+            name="title"
+            placeholder="Enter Title"
+            required
+        >
+
+        <label>Description</label>
+
+        <textarea
+            name="description"
+            rows="5"
+            placeholder="Enter Description"
+            required
+        ></textarea>
+
+        <label>Priority</label>
+
+        <select name="priority">
+
+            <option value="Low">Low</option>
+
+            <option value="Medium">Medium</option>
+
+            <option value="High">High</option>
+
+        </select>
+
+        <label>Status</label>
+
+        <select name="status">
+
+            <option value="Pending">Pending</option>
+
+            <option value="Completed">Completed</option>
+
+        </select>
+
+        <label>Due Date</label>
+
+        <input
+            type="date"
+            name="dueDate"
+            required
+        >
+
+        <button type="submit">
+            Add Todo
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
